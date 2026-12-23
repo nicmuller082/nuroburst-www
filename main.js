@@ -159,7 +159,8 @@ document.querySelectorAll("form.enquiry-form").forEach(form => {
           : "Please check the details above and try again.");
       }
       const name = (data.name || "").split(" ")[0];
-      const what = form.dataset.kind === "demo" ? "demo request" : "message";
+      // WEB-PILOT-01 (2026-12-23): the pilot page names its own request.
+      const what = form.dataset.what || (form.dataset.kind === "demo" ? "demo request" : "message");
       const done = document.createElement("div");
       done.className = "form-done";
       done.setAttribute("role", "status");
